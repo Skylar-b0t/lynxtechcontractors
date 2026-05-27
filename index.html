@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lynx Tech Contractors Limited</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #080a0c;
+            --dark: #0e1117;
+            --panel: #13181f;
+            --border: #1e2a35;
+            --accent: #00d4ff;
+            --accent2: #ff6b1a;
+            --text: #c8d8e8;
+            --muted: #5a7080;
+            --white: #e8f0f8;
+            --mono: 'Share Tech Mono', monospace;
+            --cond: 'Barlow Condensed', sans-serif;
+            --body: 'Barlow', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--text);
+            font-family: var(--body);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* SCANLINE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.08) 2px,
+                    rgba(0, 0, 0, 0.08) 4px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            height: 64px;
+            background: rgba(8, 10, 12, 0.92);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-logo {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo::before {
+            content: '>';
+            color: var(--accent2);
+            font-size: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '//';
+            color: var(--accent2);
+            margin-right: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+
+        .nav-cta {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent);
+            text-decoration: none;
+            border: 1px solid var(--accent);
+            padding: 8px 20px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-grid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 60% 50%, rgba(0, 212, 255, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(255, 107, 26, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-tag {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent2);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--accent2);
+        }
+
+        .hero-tag span.blink {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1.4s step-end infinite;
+            margin-right: 6px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-title {
+            font-family: var(--cond);
+            font-weight: 900;
+            font-size: clamp(72px, 10vw, 148px);
+            line-height: 0.88;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title .accent-word {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--accent);
+            display: block;
+        }
+
+        .hero-title .small-word {
+            font-size: clamp(32px, 4vw, 56px);
+            font-weight: 300;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .hero-sub {
+            margin-top: 36px;
+            max-width: 480px;
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--muted);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            border-left: 2px solid var(--accent2);
+            padding-left: 20px;
+        }
+
+        .hero-actions {
+            margin-top: 48px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            font-family: var(--mono);
+            font-size: 12px;
+            background: var(--accent);
+            color: var(--black);
+            padding: 14px 32px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            transition: all 0.2s;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--accent);
+        }
+
+        .btn-secondary {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .btn-secondary::after {
+            content: '→';
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--accent);
+        }
+
+        .btn-secondary:hover::after {
+            transform: translateX(4px);
+        }
+
+        .hero-stats {
+            position: absolute;
+            right: 48px;
+            bottom: 80px;
+            display: flex;
+            gap: 40px;
+            z-index: 1;
+        }
+
+        .stat {
+            text-align: right;
+        }
+
+        .stat-num {
+            font-family: var(--cond);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .stat-num span {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .hero-corner {
+            position: absolute;
+            top: 80px;
+            right: 48px;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--border);
+            letter-spacing: 0.1em;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* SECTION COMMON */
+        section {
+            padding: 100px 48px;
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 72px;
+        }
+
+        .section-num {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent2);
+            letter-spacing: 0.15em;
+            padding-bottom: 6px;
+        }
+
+        .section-title {
+            font-family: var(--cond);
+            font-size: clamp(42px, 6vw, 80px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.9;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--border), transparent);
+            margin-bottom: 8px;
+        }
+
+        /* ABOUT */
+        #about {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        .about-text p strong {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .about-values {
+            display: grid;
+            gap: 2px;
+        }
+
+        .value-item {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 24px 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: border-color 0.2s, background 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+            transform-origin: bottom;
+        }
+
+        .value-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .value-item:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .value-icon {
+            font-family: var(--mono);
+            font-size: 20px;
+            color: var(--accent);
+            min-width: 28px;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        .value-title {
+            font-family: var(--cond);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .value-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* SERVICES */
+        #services {
+            background: var(--black);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .service-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s;
+            cursor: default;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.04) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-num {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent2);
+            letter-spacing: 0.1em;
+            margin-bottom: 28px;
+        }
+
+        .service-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 24px;
+            transition: border-color 0.3s, background 0.3s;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+        }
+
+        .service-card:hover .service-icon-wrap {
+            border-color: var(--accent);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        .service-name {
+            font-family: var(--cond);
+            font-size: 22px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .service-desc {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--accent);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 3px 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(0, 212, 255, 0.04);
+        }
+
+        /* PROJECTS */
+        #projects {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+        }
+
+        .projects-list {
+            display: grid;
+            gap: 2px;
+        }
+
+        .project-row {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 36px 40px;
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            align-items: center;
+            gap: 40px;
+            transition: border-color 0.2s, background 0.2s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-row::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent), var(--accent2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .project-row:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-row:hover {
+            border-color: rgba(0, 212, 255, 0.25);
+            background: rgba(0, 212, 255, 0.02);
+        }
+
+        .project-index {
+            font-family: var(--mono);
+            font-size: 28px;
+            color: var(--border);
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .project-info {}
+
+        .project-name {
+            font-family: var(--cond);
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .project-meta {
+            text-align: right;
+        }
+
+        .project-year {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .project-stack {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: var(--black);
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: var(--cond);
+            font-size: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 2px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 18px 24px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s;
+        }
+
+        .contact-detail-item:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .cd-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--accent2);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            min-width: 60px;
+        }
+
+        .cd-value {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        /* FORM */
+        .contact-form {
+            display: grid;
+            gap: 2px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 13px;
+            padding: 14px 18px;
+            outline: none;
+            transition: border-color 0.2s;
+            resize: none;
+            letter-spacing: 0.04em;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .form-textarea {
+            height: 120px;
+        }
+
+        .form-submit {
+            font-family: var(--mono);
+            font-size: 12px;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 16px 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 8px;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        .form-submit:hover {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 32px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--border);
+            letter-spacing: 0.1em;
+        }
+
+        /* DIVIDER LINE */
+        .h-rule {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border), transparent);
+            margin: 0 48px;
+        }
+
+        /* NOISE OVERLAY */
+        .noise {
+            position: fixed;
+            inset: 0;
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 9998;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        /* TERMINAL TICKER */
+        .ticker {
+            background: var(--panel);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-inner {
+            display: flex;
+            gap: 0;
+            animation: ticker-scroll 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            padding: 0 40px;
+        }
+
+        .ticker-item span {
+            color: var(--accent2);
+            margin: 0 8px;
+        }
+
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .hero-title {
+            animation: fadeInUp 0.6s 0.1s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-sub {
+            animation: fadeInUp 0.6s 0.2s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-actions {
+            animation: fadeInUp 0.6s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-stats {
+            animation: fadeInUp 0.6s 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            #hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-stats {
+                position: static;
+                margin-top: 48px;
+                justify-content: flex-start;
+            }
+
+            .hero-corner {
+                display: none;
+            }
+
+            .about-grid,
+            .contact-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-row {
+                grid-template-columns: 60px 1fr;
+            }
+
+            .project-meta {
+                display: none;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="noise"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">LYNX_TECH_CTR.LTD</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-corner">LYNX-TECH // EST.2020 // NBI, KE</div>
+
+        <div class="hero-tag">
+            <span class="blink"></span>
+            Software Development &amp; IT Solutions // Kenya &amp; Beyond
+        </div>
+
+        <h1 class="hero-title">
+            <span class="small-word">We Build</span>
+            Lynx<br>
+            <span class="accent-word">Tech</span>
+        </h1>
+
+        <p class="hero-sub">
+            Engineering robust software and delivering precision IT contracting. We don't do cookie-cutter — we
+            architect systems that perform under pressure.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#projects" class="btn-primary">View Our Work</a>
+            <a href="#services" class="btn-secondary">Explore Services</a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">50<span>+</span></div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">30<span>+</span></div>
+                <div class="stat-label">Clients Served</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">5<span>yr</span></div>
+                <div class="stat-label">In Operation</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-inner">
+            <span class="ticker-item">SOFTWARE DEVELOPMENT<span>//</span></span>
+            <span class="ticker-item">SYSTEM INTEGRATION<span>//</span></span>
+            <span class="ticker-item">IT INFRASTRUCTURE<span>//</span></span>
+            <span class="ticker-item">CLOUD SOLUTIONS<span>//</span></span>
+            <span class="ticker-item">CYBERSECURITY<span>//</span></span>
+            <span class="ticker-item">DATA ENGINEERING<span>//</span></span>
+            <span class="ticker-item">MOBILE APPS<span>//</span></span>
+            <span class="ticker-item">TECH CONSULTING<span>//</span></span>
+            <!-- Duplicate for seamless loop -->
+            <span class="ticker-item">SOFTWARE DEVELOPMENT<span>//</span></span>
+            <span class="ticker-item">SYSTEM INTEGRATION<span>//</span></span>
+            <span class="ticker-item">IT INFRASTRUCTURE<span>//</span></span>
+            <span class="ticker-item">CLOUD SOLUTIONS<span>//</span></span>
+            <span class="ticker-item">CYBERSECURITY<span>//</span></span>
+            <span class="ticker-item">DATA ENGINEERING<span>//</span></span>
+            <span class="ticker-item">MOBILE APPS<span>//</span></span>
+            <span class="ticker-item">TECH CONSULTING<span>//</span></span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-header">
+            <div class="section-num">01 // ABOUT</div>
+            <h2 class="section-title">Who We Are</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    <strong>Lynx Tech Contractors Limited</strong> is a Kenyan-based software and IT contracting firm
+                    built for organizations that demand precision, reliability, and scalable technology.
+                </p>
+                <p>
+                    We operate at the intersection of engineering discipline and creative problem-solving — assembling
+                    expert teams to tackle complex software projects, infrastructure overhauls, and digital
+                    transformation mandates.
+                </p>
+                <p>
+                    From government agencies to private enterprises, our track record speaks in systems deployed, uptime
+                    maintained, and clients who keep coming back.
+                </p>
+            </div>
+
+            <div class="about-values">
+                <div class="value-item">
+                    <div class="value-icon">⬡</div>
+                    <div>
+                        <div class="value-title">Precision Engineering</div>
+                        <div class="value-desc">Every line of code is intentional. We build systems that work the first
+                            time and scale when needed.</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">⬡</div>
+                    <div>
+                        <div class="value-title">Client-First Delivery</div>
+                        <div class="value-desc">On-time, on-spec, and fully documented. We treat your deadlines like our
+                            own.</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">⬡</div>
+                    <div>
+                        <div class="value-title">Deep Local Knowledge</div>
+                        <div class="value-desc">Headquartered in Kenya, we understand the regional market, regulations,
+                            and infrastructure realities.</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">⬡</div>
+                    <div>
+                        <div class="value-title">Agile &amp; Adaptive</div>
+                        <div class="value-desc">We move fast without breaking things — iterative delivery with
+                            enterprise-grade quality controls.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-header">
+            <div class="section-num">02 // SERVICES</div>
+            <h2 class="section-title">What We Do</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-num">SVC_01</div>
+                <div class="service-icon-wrap">💻</div>
+                <div class="service-name">Custom Software Development</div>
+                <div class="service-desc">End-to-end development of web applications, enterprise platforms, and business
+                    management systems tailored to your exact specifications.</div>
+                <div class="service-tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Django</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">SVC_02</div>
+                <div class="service-icon-wrap">📱</div>
+                <div class="service-name">Mobile App Development</div>
+                <div class="service-desc">Cross-platform and native mobile applications for Android and iOS — from
+                    consumer apps to field operations tools.</div>
+                <div class="service-tags">
+                    <span class="tag">Flutter</span>
+                    <span class="tag">React Native</span>
+                    <span class="tag">Android</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">SVC_03</div>
+                <div class="service-icon-wrap">☁️</div>
+                <div class="service-name">Cloud & Infrastructure</div>
+                <div class="service-desc">Cloud migration, architecture design, and DevOps pipeline implementation. We
+                    make your infrastructure resilient and cost-efficient.</div>
+                <div class="service-tags">
+                    <span class="tag">AWS</span>
+                    <span class="tag">Azure</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">Kubernetes</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">SVC_04</div>
+                <div class="service-icon-wrap">🔒</div>
+                <div class="service-name">Cybersecurity & Compliance</div>
+                <div class="service-desc">Security audits, penetration testing, and compliance frameworks for
+                    organizations handling sensitive data and critical systems.</div>
+                <div class="service-tags">
+                    <span class="tag">Pentesting</span>
+                    <span class="tag">ISO 27001</span>
+                    <span class="tag">SOC 2</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">SVC_05</div>
+                <div class="service-icon-wrap">📊</div>
+                <div class="service-name">Data Engineering & Analytics</div>
+                <div class="service-desc">Data pipelines, dashboards, and business intelligence solutions that turn raw
+                    data into actionable insights for leadership.</div>
+                <div class="service-tags">
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Apache Spark</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">SVC_06</div>
+                <div class="service-icon-wrap">🛠</div>
+                <div class="service-name">IT Consulting & Systems Integration</div>
+                <div class="service-desc">Strategic technology consulting, legacy system modernization, and seamless
+                    integration of third-party platforms into your workflow.</div>
+                <div class="service-tags">
+                    <span class="tag">ERP</span>
+                    <span class="tag">API Integration</span>
+                    <span class="tag">Consulting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-num">03 // PROJECTS</div>
+            <h2 class="section-title">Selected Work</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="projects-list">
+            <div class="project-row">
+                <div class="project-index">01</div>
+                <div class="project-info">
+                    <div class="project-name">County Revenue Collection System</div>
+                    <div class="project-desc">A full-stack web platform for automated revenue collection, reporting, and
+                        reconciliation for a county government — handling high transaction volumes with 99.9% uptime.
+                    </div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-year">2024</div>
+                    <div class="project-stack">
+                        <span class="tag">Django</span>
+                        <span class="tag">React</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-row">
+                <div class="project-index">02</div>
+                <div class="project-info">
+                    <div class="project-name">Fleet Management System</div>
+                    <div class="project-desc">Real-time GPS tracking, maintenance scheduling, and driver performance
+                        analytics for a logistics company operating across East Africa.</div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-year">2024</div>
+                    <div class="project-stack">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">AWS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-row">
+                <div class="project-index">03</div>
+                <div class="project-info">
+                    <div class="project-name">Hospital Management Platform</div>
+                    <div class="project-desc">Integrated patient records, billing, pharmacy, and appointment systems for
+                        a mid-sized hospital group. SHA-compliant and fully offline-capable.</div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-year">2023</div>
+                    <div class="project-stack">
+                        <span class="tag">Python</span>
+                        <span class="tag">React</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-row">
+                <div class="project-index">04</div>
+                <div class="project-info">
+                    <div class="project-name">SACCO Management System</div>
+                    <div class="project-desc">Custom management solution for a savings and credit cooperative — member
+                        management, loans, dividends, and M-Pesa integration built in.</div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-year">2023</div>
+                    <div class="project-stack">
+                        <span class="tag">PHP</span>
+                        <span class="tag">Laravel</span>
+                        <span class="tag">Vue.js</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-row">
+                <div class="project-index">05</div>
+                <div class="project-info">
+                    <div class="project-name">Cloud Infrastructure Migration</div>
+                    <div class="project-desc">Full migration of on-premise servers to AWS for a regional insurance
+                        company — zero data loss, 40% reduction in operational costs post-deployment.</div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-year">2022</div>
+                    <div class="project-stack">
+                        <span class="tag">AWS</span>
+                        <span class="tag">Terraform</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-row">
+                <div class="project-index">06</div>
+                <div class="project-info">
+                    <div class="project-name">School Management System</div>
+                    <div class="project-desc">Comprehensive school ERP covering student enrollment, fee collection,
+                        timetabling, grade tracking, and parent portals — deployed across a multi-campus institution
+                        with M-Pesa fee payment integration and real-time SMS alerts.</div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-year">2025</div>
+                    <div class="project-stack">
+                        <span class="tag">Laravel</span>
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">M-Pesa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-num">04 // CONTACT</div>
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Ready to build something?</h3>
+                <p>Tell us about your project. We respond within 24 hours and offer a free initial technical
+                    consultation for all serious inquiries.</p>
+
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="cd-label">EMAIL</div>
+                        <div class="cd-value">lynxtechcontractors@gmail.com</div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cd-label">PHONE</div>
+                        <div class="cd-value">+254 721 753 434</div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cd-label">LOCATION</div>
+                        <div class="cd-value">Nairobi, Kenya</div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cd-label">HOURS</div>
+                        <div class="cd-value">Mon–Fri // 08:00–18:00 EAT</div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="name">// Your Name</label>
+                    <input class="form-input" type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">// Email Address</label>
+                    <input class="form-input" type="email" id="email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="subject">// Project Type</label>
+                    <input class="form-input" type="text" id="subject" placeholder="e.g. Web App Development">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="message">// Message</label>
+                    <textarea class="form-textarea" id="message" placeholder="Describe your project or requirement..."
+                        required></textarea>
+                </div>
+                <button type="submit" class="form-submit">[ SEND MESSAGE → ]</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">LYNX<span>_TECH</span>_CTR.LTD // NAIROBI, KE</div>
+        <div class="footer-copy">© 2025 LYNX TECH CONTRACTORS LTD. ALL RIGHTS RESERVED.</div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            btn.textContent = '[ MESSAGE SENT ✓ ]';
+            btn.style.background = 'var(--accent)';
+            btn.style.color = 'var(--black)';
+            setTimeout(() => {
+                btn.textContent = '[ SEND MESSAGE → ]';
+                btn.style.background = 'transparent';
+                btn.style.color = 'var(--accent)';
+                e.target.reset();
+            }, 3000);
+        }
+
+        // Intersection Observer for scroll reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .project-row, .value-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
